@@ -1,0 +1,115 @@
+================================================================================
+               🚀 COMO GERAR O PDF - PROPOSTA FINEP-RADICE
+================================================================================
+
+✅ TUDO PRONTO! Todos os arquivos necessários estão presentes:
+   - proposta_finep_radice.tex (documento principal)
+   - Fluxograma_IA_ENGIE.pdf (fluxograma do P&D)
+   - arquitetura.jpg (diagrama de arquitetura)
+   - logo_genesis.png (logo da empresa)
+   - lib/ (templates e macros)
+
+================================================================================
+🎯 OPÇÃO 1 - OVERLEAF (RECOMENDADO - SEM INSTALAÇÃO)
+================================================================================
+
+1. Acesse: https://www.overleaf.com
+2. Crie conta gratuita (se não tiver)
+3. Clique em "New Project" → "Upload Project"
+4. Selecione TODA a pasta "finep-radice" como ZIP
+   (ou faça upload manual de todos os arquivos)
+5. Clique em "Recompile" (ícone verde no topo)
+6. Aguarde 30-60 segundos
+7. Download do PDF pronto!
+
+📌 DICA: Se der erro, certifique-se de que a pasta lib/ foi enviada também!
+
+================================================================================
+🎯 OPÇÃO 2 - COMPILAR NO SEU COMPUTADOR (WINDOWS)
+================================================================================
+
+PASSO 1: Instalar MiKTeX
+-------------------------
+1. Baixe: https://miktex.org/download
+2. Execute o instalador
+3. Escolha "Install missing packages on-the-fly: Yes"
+4. Aguarde instalação (5-10 minutos)
+
+PASSO 2: Compilar
+-----------------
+Opção A - Clique duplo em: compile.bat
+
+Opção B - Pelo terminal (CMD):
+   1. Abra CMD nesta pasta
+   2. Execute:
+      pdflatex proposta_finep_radice.tex
+      pdflatex proposta_finep_radice.tex
+
+   (Sim, DUAS VEZES - é necessário para gerar o sumário!)
+
+PASSO 3: Ver resultado
+----------------------
+Abra: proposta_finep_radice.pdf
+
+================================================================================
+🎯 OPÇÃO 3 - USAR DOCKER (SE TIVER INSTALADO)
+================================================================================
+
+docker run --rm -v "%cd%":/work texlive/texlive pdflatex -output-directory=/work proposta_finep_radice.tex
+
+================================================================================
+⚠️ SOLUÇÃO DE PROBLEMAS
+================================================================================
+
+ERRO: "File 'Fluxograma_IA_ENGIE.pdf' not found"
+   ➜ Certifique-se que o arquivo está na mesma pasta que o .tex
+   ➜ Verifique: ls -lh Fluxograma_IA_ENGIE.pdf
+
+ERRO: "Package tikz not found"
+   ➜ No Overleaf: funciona automaticamente
+   ➜ No MiKTeX: instala automaticamente na primeira compilação
+   ➜ Aguarde um pouco mais
+
+ERRO: Sumário não aparece
+   ➜ Compile 2 VEZES! (não é erro, é normal)
+   ➜ A primeira vez gera referências
+   ➜ A segunda vez atualiza o sumário
+
+ERRO: "genesis-red color undefined"
+   ➜ Certifique-se que lib/utc-report-template.sty foi enviado
+   ➜ Verifique estrutura de pastas
+
+================================================================================
+📊 O QUE ESPERAR NO PDF GERADO
+================================================================================
+
+O PDF terá aproximadamente 35-40 páginas com:
+
+✅ Capa personalizada Genesis
+✅ Sumário executivo
+✅ Seção completa do P&D ENGIE com fluxograma
+✅ Proposta FINEP-Radice detalhada
+✅ Seção de sinergia com tabelas comparativas e diagrama de Venn
+✅ Cronograma, orçamento e condições
+
+================================================================================
+🆘 PRECISA DE AJUDA?
+================================================================================
+
+Se nenhuma opção funcionou:
+
+1. Envie o projeto para alguém com LaTeX instalado
+2. Use um serviço online como Overleaf (mais fácil!)
+3. Tente em outro computador com MiKTeX/TeX Live
+4. Verifique o arquivo .log para erros detalhados
+
+================================================================================
+✨ IMPORTANTE
+================================================================================
+
+A compilação pode demorar 1-2 minutos na PRIMEIRA VEZ porque o MiKTeX
+vai baixar pacotes automaticamente. Seja paciente!
+
+Na segunda compilação e nas próximas será muito mais rápido (5-10 segundos).
+
+================================================================================
