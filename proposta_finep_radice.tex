@@ -31,53 +31,23 @@
 
 \section{Sumário Executivo}
 
-A Genesis Data Culture apresenta proposta comercial para desenvolvimento de sistema completo de \textbf{Manutenção Preditiva e Prescritiva para Buchas Capacitivas}, no âmbito do projeto FINEP junto ao cliente Radice.
-
-\subsection{Visão Geral}
+A Genesis Data Culture apresenta proposta comercial para desenvolvimento de sistema completo de \textbf{Manutenção Preditiva e Prescritiva para Buchas Capacitivas}.
 
 O projeto visa criar solução tecnológica de ponta que integra técnicas avançadas de Inteligência Artificial, incluindo Physics-Informed Machine Learning e Transfer Learning, para prever falhas em buchas capacitivas e prescrever planos de manutenção otimizados. A solução completa abrange desde aquisição e tratamento de dados até visualizações interativas e algoritmos de otimização multicritérios.
 
 \subsection{Contexto Diferenciado}
 
-A Genesis possui diferencial único no mercado: estamos \textbf{desenvolvendo ativamente projeto de P\&D com a ENGIE} focado em sistema avançado de detecção de anomalias e predição de falhas em buchas capacitivas. Este documento apresenta:
-
 \begin{enumerate}
 \item \textbf{Projeto P\&D ENGIE} (Seção 3): Sistema de detecção, classificação e predição de falhas com Physics-Informed ML
-\item \textbf{Proposta FINEP-Radice} (Seção 4): Sistema completo de manutenção preditiva e prescritiva com Transfer Learning
+\item \textbf{Proposta FINEP-Radice} (Seção 4): Sistema de manutenção preditiva e prescritiva com Transfer Learning
 \item \textbf{Sinergia entre Projetos} (Seção 5): Como os projetos se complementam e potencializam
 \end{enumerate}
 
-Ambos os projetos representam investimentos significativos em IA aplicada ao setor elétrico, com o P\&D ENGIE validando nossa capacidade de execução e o FINEP expandindo para manutenção prescritiva otimizada.
-
-\subsection{Principais Diferenciais}
-
-\begin{itemize}
-\item \textbf{Experiência Comprovada:} P\&D em andamento com ENGIE para predição de falhas em buchas capacitivas, validando nossa expertise neste domínio específico
-\item \textbf{Physics-Informed AI:} Modelos de IA que incorporam conhecimento físico dos equipamentos, aumentando confiabilidade e interpretabilidade das previsões
-\item \textbf{Abordagem Prescritiva:} Além de prever falhas, o sistema recomenda ações de manutenção otimizadas considerando múltiplos critérios
-\item \textbf{Fundamentação Sólida:} Projeto baseado em estudos de confiabilidade já realizados (FMEA, HAZOP)
-\item \textbf{Arquitetura Moderna:} Stack tecnológico atual com APIs RESTful, front-end React e pipeline de dados robusto
-\item \textbf{Explainability:} Modelos interpretáveis que permitem compreender decisões do sistema
-\end{itemize}
-
-
-\section{Contexto e Desafio}
-
-Buchas capacitivas são equipamentos críticos em sistemas de alta tensão, atuando como interface isolante entre diferentes níveis de tensão. Falhas nestes equipamentos podem resultar em interrupções não programadas de fornecimento de energia, riscos à segurança de pessoas e instalações, custos elevados de reparo emergencial e substituição, além de impactos regulatórios relacionados a indicadores de qualidade (DEC, FEC). As abordagens convencionais de manutenção apresentam limitações importantes: a manutenção preventiva baseada em intervalos fixos pode ser prematura ou tardia, a manutenção corretiva aguarda a falha para intervir causando interrupções não planejadas, sensores geram grande volume de dados que não são adequadamente analisados, e planos de manutenção são frequentemente baseados em experiência individual sem otimização multicritérios.
-
-A combinação de sensores, dados históricos e algoritmos avançados de Inteligência Artificial oferece oportunidade para transformar este cenário. A manutenção preditiva e prescritiva permite antecipar falhas através da detecção de padrões anômalos que precedem a degradação do equipamento, otimizar intervenções planejando manutenção no momento ideal e balanceando custo, risco e disponibilidade, reduzir custos evitando manutenções desnecessárias e falhas catastróficas, e aumentar a confiabilidade melhorando indicadores de performance e disponibilidade dos ativos.
-
 \section{Projeto P\&D ENGIE: Sistema de Detecção de Anomalias}
-
-\subsection{Contexto do P\&D}
-
-A Genesis Data Culture está desenvolvendo projeto de Pesquisa e Desenvolvimento junto à ENGIE focado especificamente em \textbf{detecção e classificação de anomalias em buchas capacitivas} utilizando dados de monitoramento online em tempo real.
 
 \subsection{Objetivo do P\&D ENGIE}
 
-Criar sistema de detecção precoce de anomalias que opere continuamente com dados do Bushing Monitor (BM), identificando padrões de degradação antes que alarmes convencionais sejam acionados e classificando a severidade das anomalias detectadas.
-
-\textbf{Escopo de Modos de Falha:} O projeto foca especificamente em modos de falha detectáveis através de variações de \textbf{capacitância} e \textbf{tangente delta}, que são os parâmetros primários monitorados pelo Bushing Monitor e indicadores comprovados de degradação dielétrica em buchas capacitivas.
+O objetivo é utilizar dados de correntes, ângulos, temperatura, tensão e ângulo de tensão obtidos do Bushing Monitor para desenvolver sistema de diagnóstico mais preciso e rico em informações referentes a diagnose e prognose. Através da comparação do diagnóstico gerado pela IA com o diagnóstico do BM, busca-se trazer um diagnóstico mais refinado e detalhado.
 
 \subsection{Escopo do P\&D ENGIE}
 
@@ -88,11 +58,13 @@ Criar sistema de detecção precoce de anomalias que opere continuamente com dad
 \textbf{Aspecto} & \textbf{Descrição} \\
 \midrule
 \textbf{Foco} & Detecção, classificação e predição de falhas em buchas capacitivas \\
-\textbf{Dados} & Monitoramento online (BM) + PI System + dados históricos + histórico de falhas \\
-\textbf{Saídas} & Predições de falha + alertas + classificações + prognósticos temporais \\
-\textbf{Abordagem} & Physics-Informed ML + Ensemble Methods + Explainability (SHAP/LIME) \\
-\textbf{Integrações} & OSIsoft PI System + Grafana CMA + sistemas ENGIE \\
-\textbf{MLOps} & MLflow + Model Registry + Continuous Training + Monitoring \\
+\textbf{Escopo} & Integração de dados de bucha do PI System, armazenamento e tratamento dos dados, predição e software com apresentação dos resultados (Grafana) \\
+\textbf{Modelos de IA} & Machine learning clássico, redes neurais e PIML \\
+\textbf{Saídas} & Predições + alertas + classificações + reconstrução de curvas de capacitância e tangente delta \\
+\textbf{Dados} & Monitoramento online (BM) + PI System \\
+\textbf{Interpretabilidade} & SHAP \\
+\textbf{Otimização} & Apenas dos parâmetros de Machine Learning \\
+\textbf{MLOps} & MLflow \\
 \textbf{Prazo} & Setembro 2026 \\
 \textbf{Status} & Em desenvolvimento e validação \\
 \bottomrule
@@ -100,20 +72,20 @@ Criar sistema de detecção precoce de anomalias que opere continuamente com dad
 \caption{Escopo do projeto P\&D ENGIE}
 \end{table}
 
-\subsection{Arquitetura do Algoritmo P\&D}
+\subsection{Arquitetura da Solução Proposta}
 
-O sistema desenvolvido possui arquitetura em múltiplas etapas conforme ilustrado na Figura~\ref{fig:fluxograma_ia}, operando de forma sequencial para detecção, validação e classificação de anomalias.
+O sistema possuirá múltiplas etapas conforme ilustrado na Figura~\ref{fig:fluxograma_ia}, operando de forma sequencial para detecção, validação e classificação de anomalias.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{Fluxograma_IA_ENGIE.pdf}
-\caption{Fluxograma do algoritmo de predição de falhas em buchas capacitivas desenvolvido no P\&D ENGIE}
+\caption{Fluxograma do algoritmo de predição de falhas em buchas capacitivas.}
 \label{fig:fluxograma_ia}
 \end{figure}
 
-\subsection{Componentes do Algoritmo}
+\subsection{Componentes da Solução Proposta}
 
-O sistema desenvolvido integra múltiplos módulos de IA trabalhando em conjunto:
+O sistema integrará múltiplos módulos de IA trabalhando em conjunto:
 
 \subsubsection{Classificador de Mudanças Relevantes}
 
@@ -171,28 +143,11 @@ Módulo de análise temporal que avalia evolução de capacitância e tangente d
 \item \textbf{Sistema de Validação Cruzada:} Módulo que integra detecções da IA com alarmes do BM
 \item \textbf{Classificador de Gravidade:} Algoritmo de classificação de severidade (Baixa/Média/Alta)
 \item \textbf{Módulo de Prognóstico:} Sistema de análise de tendências e estimativa de velocidade de degradação
-\item \textbf{Integração com OSIsoft PI System:} Módulo completo de leitura e escrita de dados no PI System
-\item \textbf{Integração com Grafana CMA:} Dashboards customizados e envio de alertas para sistema de monitoramento centralizado
-\item \textbf{Dashboard de Monitoramento:} Interface básica para visualização de alertas e classificações
+\item \textbf{Integração com OSIsoft PI System:} Módulo de leitura de dados do PI System
+\item \textbf{Integração com Grafana:} Dashboards customizados para visualização de predições, alertas e reconstrução de curvas de capacitância e tangente delta
 \end{enumerate}
 
-\subsection{Status e Resultados do P\&D}
-
-\begin{infobox}
-\textbf{Status Atual:} Em fase de validação com dados reais da ENGIE
-
-\textbf{Resultados Preliminares:}
-\begin{itemize}
-\item Algoritmo implementado e operacional
-\item Detecção de anomalias validada com especialistas
-\item Sistema de classificação calibrado com dados históricos
-\item Testes em ambiente piloto em andamento
-\end{itemize}
-\end{infobox}
-
-\subsection{Escopo Técnico e Metodologia do P\&D ENGIE}
-
-O projeto P\&D ENGIE representa investimento robusto em pesquisa aplicada com escopo técnico avançado:
+\subsection{Requisitos Funcionais e Não-Funcionais da Solução Proposta}
 
 \subsubsection{Abordagens de Machine Learning}
 
@@ -216,63 +171,24 @@ Implementaremos modelos híbridos que combinam conhecimento físico com aprendiz
 \item Ensemble Methods para robustez de predições
 \end{itemize}
 
-\subsubsection{Explainability Avançada}
+\subsubsection{Explainability}
 
-Sistema completo de interpretabilidade para garantir confiança operacional:
+Sistema de interpretabilidade para garantir confiança operacional:
 
 \begin{itemize}
 \item \textbf{SHAP (SHapley Additive exPlanations):} Atribuição de importância de features por predição
-\item \textbf{LIME (Local Interpretable Model-agnostic Explanations):} Explicações locais interpretáveis
-\item \textbf{Attention Mechanisms:} Visualização de quais timesteps influenciam predições
 \item \textbf{Feature Importance Plots:} Ranking global de variáveis mais relevantes
-\item \textbf{Counterfactual Explanations:} Análise "o que aconteceria se" para diferentes cenários
 \end{itemize}
 
 \subsubsection{MLOps e Gerenciamento de Modelos}
 
-Infraestrutura profissional de machine learning operations:
+Infraestrutura de machine learning operations:
 
 \begin{itemize}
 \item \textbf{MLflow:} Tracking de experimentos, versionamento de modelos e registro de métricas
-\item \textbf{Model Registry:} Gestão centralizada de modelos em produção, staging e desenvolvimento
-\item \textbf{Continuous Training:} Pipeline de retreinamento automático com novos dados
-\item \textbf{Model Monitoring:} Detecção de data drift e performance degradation
 \item \textbf{Reproducibility:} Versionamento de datasets, código e hyperparâmetros
 \end{itemize}
 
-\subsubsection{Integrações de Sistemas}
-
-\textbf{OSIsoft PI System:}
-
-\begin{itemize}
-\item \textbf{Leitura de Dados:} Conexão via PI Web API para coleta automática de dados históricos e em tempo real
-\item \textbf{Escrita de Resultados:} Escrita automática de resultados em tags PI para armazenar:
-  \begin{itemize}
-  \item Scores de anomalia por bucha e fase
-  \item Classificações de gravidade (Baixa/Média/Alta)
-  \item Prognósticos de tempo até falha
-  \item Status de saúde do equipamento
-  \end{itemize}
-\item \textbf{Gestão de Tags:} Tags PI serão criadas em colaboração com equipe ENGIE seguindo naming conventions estabelecidas
-\item \textbf{Event Frames:} Registro de eventos de anomalia detectados
-\end{itemize}
-
-\textbf{Grafana CMA (Centro de Monitoramento de Ativos):}
-
-\begin{itemize}
-\item Integração com painéis Grafana existentes via API
-\item Envio de alertas para sistema de monitoramento centralizado
-\item Dashboards customizados para visualização de predições
-\item Integração com sistema de ticketing para ações corretivas
-\end{itemize}
-
-\textbf{Outros Sistemas ENGIE:}
-
-\begin{itemize}
-\item Integração com sistemas de gestão de manutenção (GMAO) conforme necessário
-\item APIs RESTful para comunicação com sistemas corporativos
-\item Webhook notifications para sistemas de alertas existentes
-\end{itemize}
 
 \subsubsection{Metodologia de Validação}
 
@@ -303,7 +219,7 @@ Processo rigoroso de validação científica:
 \item \textbf{Apresentações Executivas:} Slides para stakeholders não-técnicos
 \end{itemize}
 
-\subsubsection{Cronograma do P\&D ENGIE}
+\subsubsection{Cronograma Genesis}
 
 \begin{infobox}
 \textbf{Início do Projeto:} Janeiro de 2026
@@ -312,11 +228,11 @@ Processo rigoroso de validação científica:
 
 \textbf{Fases do Projeto:}
 \begin{itemize}
-\item \textbf{Fase 1 - Preparação de Dados (Jan-Fev 2026):} Coleta, limpeza e feature engineering inicial
+\item \textbf{Fase 1 - Preparação de Dados (Jan-Fev 2026):} Integração com PI System, coleta, limpeza e feature engineering
 \item \textbf{Fase 2 - Desenvolvimento de Modelos (Fev-Abr 2026):} Implementação de modelos baseline, PIML e explainability
-\item \textbf{Fase 3 - Integrações (Mai-Jun 2026):} Integração com PI System e Grafana CMA
+\item \textbf{Fase 3 - Software de Apresentação (Mai-Jun 2026):} Desenvolvimento de interface de visualização
 \item \textbf{Fase 4 - Validação (Jun-Jul 2026):} Testes com dados reais e ajustes de modelo
-\item \textbf{Fase 5 - Piloto (Ago 2026):} Testes piloto em subestações selecionadas
+\item \textbf{Fase 5 - Piloto (Ago 2026):} Testes piloto em ambiente selecionado
 \item \textbf{Fase 6 - Entrega (Setembro 2026):} Documentação final, transferência de conhecimento e entrega oficial
 \end{itemize}
 \end{infobox}
@@ -331,10 +247,8 @@ Para clareza e transparência, os seguintes itens estão \textbf{explicitamente 
 \item \textbf{Manutenção Prescritiva:} O P\&D foca em predição de falhas, não em recomendações otimizadas de ações de manutenção
 \item \textbf{Transfer Learning:} Modelos são específicos para dados e contexto da ENGIE, sem generalização para outras concessionárias
 \item \textbf{Otimização Multicritérios:} Não inclui algoritmos de otimização balanceando custo, risco e disponibilidade
-\item \textbf{Análise de Pareto:} Não inclui fronteiras de trade-off entre diferentes estratégias de manutenção
-\item \textbf{Front-end Completo:} Dashboards básicos apenas, sem interface React avançada ou UX design
-\item \textbf{Modos de Falha Além de Cap/Tg.Delta:} Escopo restrito a falhas detectáveis por capacitância e tangente delta
-\item \textbf{Múltiplos Equipamentos:} Foco exclusivo em buchas capacitivas, sem extensão para transformadores, disjuntores, etc.
+\item \textbf{Dashboard React Avançado:} Interface Grafana básica apenas, sem React ou componentes avançados
+\item \textbf{Múltiplos Equipamentos:} Foco exclusivo em buchas capacitivas
 \item \textbf{Deploy em Nuvem:} Implantação será on-premises na infraestrutura ENGIE
 \end{itemize}
 
@@ -352,28 +266,26 @@ Para clareza e transparência, os seguintes itens estão \textbf{explicitamente 
 \item \textbf{Data Center:} Construção, refrigeração ou manutenção de data centers
 \end{itemize}
 
-\textbf{Integrações Avançadas Não Incluídas:}
+\textbf{Integrações Não Incluídas:}
 
 \begin{itemize}
 \item \textbf{ERP (SAP, Oracle):} Integração com sistemas de gestão empresarial
-\item \textbf{Sistemas Legados Proprietários:} Integração com sistemas antigos sem APIs documentadas
-\item \textbf{Bi-direcional com SCADA:} Escrita de comandos no SCADA (apenas leitura de dados)
-\item \textbf{Blockchain para Rastreabilidade:} Não inclui tecnologias de blockchain ou DLT
-\item \textbf{IoT Edge Computing:} Processamento distribuído em dispositivos edge
+\item \textbf{Sistemas Legados:} Integração com sistemas sem APIs documentadas
+\item \textbf{SCADA:} Integração com sistemas de supervisão e controle
 \end{itemize}
 
 \section{Proposta FINEP-Radice: Sistema Completo de Manutenção Preditiva e Prescritiva}
 
 Esta seção detalha o escopo de trabalho da Genesis Data Culture para o projeto FINEP-Radice, apresentando a arquitetura técnica, componentes e tecnologias que serão desenvolvidos e entregues para criar um sistema completo end-to-end de manutenção preditiva e prescritiva.
 
-\subsection{Arquitetura do Sistema}
+\subsection{Arquitetura do Projeto FINEP}
 
-Nossa solução integra múltiplos componentes em arquitetura moderna e escalável, conforme ilustrado na Figura~\ref{fig:arquitetura}.
+A solução integra múltiplos componentes em arquitetura moderna e escalável, conforme ilustrado na Figura~\ref{fig:arquitetura}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{arquitetura.jpg}
-\caption{Arquitetura completa do sistema de manutenção preditiva e prescritiva}
+\caption{Arquitetura completa do FINEP}
 \label{fig:arquitetura}
 \end{figure}
 
@@ -647,6 +559,117 @@ Para clareza e transparência, os seguintes itens estão \textbf{fora do escopo}
 
 Caso haja interesse em incluir algum destes itens, podemos elaborar proposta complementar.
 
+\section{Escopo Auxiliar}
+
+Esta seção apresenta componentes opcionais que podem ser adicionados ao projeto FINEP-Radice para expandir suas capacidades, especialmente no que diz respeito à inteligência artificial generativa e automação avançada.
+
+\subsection{IA Generativa para Manutenção Prescritiva}
+
+\subsubsection{Descrição}
+
+Desenvolvimento de sistema de IA generativa personalizado para o setor elétrico, capaz de fornecer recomendações de manutenção contextualizadas e fundamentadas em normas técnicas, brochuras do CIGRE, artigos científicos e melhores práticas do setor.
+
+\subsubsection{Componentes}
+
+\begin{itemize}
+\item \textbf{Fine-tuning de LLM:} Adaptação de modelo de linguagem (Large Language Model) com dados específicos do setor elétrico
+\item \textbf{Base de Conhecimento:} Integração com corpus de documentos técnicos:
+  \begin{itemize}
+  \item Normas ABNT, IEC, IEEE relacionadas a buchas capacitivas
+  \item Brochuras técnicas do CIGRE (Conseil International des Grands Réseaux Électriques)
+  \item Artigos científicos e notas técnicas do setor
+  \item Manuais de fabricantes de equipamentos
+  \end{itemize}
+\item \textbf{RAG (Retrieval-Augmented Generation):} Sistema de recuperação de informações relevantes para contextualizar respostas
+\item \textbf{Prompt Engineering:} Templates especializados para diferentes tipos de consultas e recomendações
+\item \textbf{Validação de Outputs:} Mecanismos para garantir qualidade e precisão das recomendações geradas
+\end{itemize}
+
+\subsubsection{Funcionalidades}
+
+\begin{itemize}
+\item \textbf{Recomendações Contextualizadas:} Sugestões de ações de manutenção baseadas em:
+  \begin{itemize}
+  \item Estado atual do equipamento (predições dos modelos de ML)
+  \item Histórico de falhas e manutenções
+  \item Melhores práticas do setor
+  \item Normas e regulamentações aplicáveis
+  \end{itemize}
+\item \textbf{Geração de Relatórios:} Criação automática de relatórios técnicos detalhados
+\item \textbf{Explicações Técnicas:} Respostas a perguntas sobre diagnósticos e prognósticos
+\item \textbf{Referências Bibliográficas:} Citação automática de normas, artigos e documentos técnicos relevantes
+\item \textbf{Análise de Casos Similares:} Identificação de casos históricos semelhantes e lições aprendidas
+\end{itemize}
+
+\subsection{LLM Ops - Infraestrutura para IA Generativa}
+
+\subsubsection{Descrição}
+
+Infraestrutura especializada para operacionalização, monitoramento e manutenção de modelos de linguagem em produção.
+
+\subsubsection{Componentes}
+
+\begin{itemize}
+\item \textbf{Gestão de Prompts:}
+  \begin{itemize}
+  \item Versionamento de templates de prompts
+  \item A/B testing de diferentes estratégias de prompting
+  \item Biblioteca centralizada de prompts validados
+  \end{itemize}
+\item \textbf{Monitoramento de LLMs:}
+  \begin{itemize}
+  \item Tracking de custos de API (tokens consumidos)
+  \item Métricas de latência e performance
+  \item Detecção de respostas inadequadas ou alucinações
+  \item Monitoramento de qualidade das saídas
+  \end{itemize}
+\item \textbf{Segurança e Compliance:}
+  \begin{itemize}
+  \item Filtros de conteúdo sensível
+  \item Validação de outputs contra políticas corporativas
+  \item Auditoria de interações e decisões
+  \item Proteção contra prompt injection
+  \end{itemize}
+\item \textbf{Otimização de Custos:}
+  \begin{itemize}
+  \item Cache de respostas frequentes
+  \item Roteamento inteligente entre modelos (custo vs. qualidade)
+  \item Compressão de contexto
+  \end{itemize}
+\item \textbf{Continuous Improvement:}
+  \begin{itemize}
+  \item Coleta de feedback dos usuários
+  \item Retreinamento/fine-tuning periódico
+  \item Atualização da base de conhecimento
+  \end{itemize}
+\end{itemize}
+
+\subsection{Investimento Adicional}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.85\textwidth}{lXrr}
+\toprule
+\textbf{Componente} & \textbf{Descrição} & \textbf{HH} & \textbf{Valor (R\$)} \\
+\midrule
+IA Generativa & Fine-tuning, RAG, integração com base de conhecimento & 1.000 & 175.000 \\
+LLM Ops & Infraestrutura, monitoramento, segurança & 400 & 70.000 \\
+Integração e Testes & Validação, ajustes e integração com sistema principal & 30 & 5.250 \\
+\midrule
+\textbf{Total Escopo Auxiliar} & & \textbf{1.430} & \textbf{250.250} \\
+\bottomrule
+\end{tabularx}
+\caption{Investimento adicional para Escopo Auxiliar}
+\end{table}
+
+\textbf{Observações:}
+\begin{itemize}
+\item Este escopo é \textbf{opcional} e pode ser contratado separadamente
+\item Prazo adicional estimado: 2-3 meses após conclusão do escopo principal
+\item Custos de API de modelos de linguagem (OpenAI, Anthropic, etc.) não incluídos - serão faturados à parte conforme consumo
+\item Requer infraestrutura de nuvem adequada para hospedagem dos modelos
+\end{itemize}
+
 \section{Sinergia entre P\&D ENGIE e Projeto FINEP-Radice}
 
 Esta seção apresenta análise detalhada de como os dois projetos se relacionam, complementam e potencializam mutuamente, demonstrando vantagens estratégicas da Genesis Data Culture.
@@ -659,25 +682,21 @@ Esta seção apresenta análise detalhada de como os dois projetos se relacionam
 \toprule
 \textbf{Aspecto} & \textbf{P\&D ENGIE} & \textbf{FINEP-Radice} \\
 \midrule
-\textbf{Foco Principal} & Detecção, classificação e predição de falhas & Manutenção preditiva e prescritiva completa \\
+\textbf{Foco Principal} & Detecção, classificação e predição de falhas para buchas & Manutenção preditiva e prescritiva completa \\
 \midrule
-\textbf{Escopo} & Predição + integração PI System/Grafana & Sistema end-to-end (predição + prescrição + otimização) \\
+\textbf{Escopo} & Integração de dados de bucha do PI System, armazenamento e tratamento dos dados, predição e software com apresentação dos resultados & Aquisição de dados do Sigma e do EAM, tratamento dos dados, predição, otimização de manutenção, dashboard simplificado utilizando dados dos modelos e as melhores práticas do setor \\
 \midrule
-\textbf{Modelos de IA} & Physics-Informed ML + Ensemble Methods & Physics-Informed ML + Transfer Learning \\
+\textbf{Modelos de IA} & Machine learning clássico, redes neurais e PIML & Machine learning clássico, redes neurais e PIML \\
 \midrule
-\textbf{Saídas} & Predições + alertas + classificações & Predições + recomendações de manutenção otimizadas \\
+\textbf{Saídas} & Predições + alertas + classificações + reconstrução de curvas de capacitância e tangente delta & Predições + recomendações de manutenção otimizadas + referências bibliográficas \\
 \midrule
-\textbf{Dados} & Monitoramento online (BM) + PI System & Dados históricos + sensores + estudos FMEA \\
+\textbf{Dados} & Monitoramento online (BM) + PI System & Histórico de manutenção, sensores, FMEA, dados de brochuras do cigre, artigos e notas técnicas do setor. \\
 \midrule
-\textbf{Interpretabilidade} & SHAP + LIME + Attention Mechanisms & SHAP + LIME + Visualizações avançadas \\
+\textbf{Interpretabilidade} & SHAP & SHAP + Visualizações avançadas \\
 \midrule
-\textbf{Otimização} & Não incluída & Otimização multicritérios (custo/risco/disponibilidade) \\
+\textbf{Otimização} & Apenas dos parâmetros de Machine Learning & Otimização multicritérios (custo/risco/disponibilidade) \\
 \midrule
-\textbf{Generalização} & Específico ENGIE & Transfer Learning para múltiplos contextos \\
-\midrule
-\textbf{MLOps} & MLflow + Model Registry + Monitoring & MLflow + CI/CD + Deployment avançado \\
-\midrule
-\textbf{Integrações} & PI System + Grafana CMA & APIs RESTful + Front-end React completo \\
+\textbf{MLOps} & MLflow & MLflow + CI/CD + Deployment avançado \\
 \midrule
 \textbf{Prazo} & Setembro 2026 & 6 meses + 1 mês reserva \\
 \bottomrule
@@ -694,12 +713,12 @@ Esta seção apresenta análise detalhada de como os dois projetos se relacionam
 % Círculo P&D ENGIE (esquerda)
 \draw[fill=genesis-accent!20, draw=genesis-accent, very thick] (-2,0) circle (2.5cm);
 \node[align=center] at (-3.5,1.5) {\textbf{P\&D ENGIE}};
-\node[align=center, font=\small] at (-3.5,-1.8) {Detecção\\Classificação\\Tempo Real};
+\node[align=center, font=\small] at (-3.5,-2.0) {PI System\\Grafana\\SHAP};
 
 % Círculo FINEP (direita)
 \draw[fill=genesis-red!20, draw=genesis-red, very thick] (2,0) circle (2.5cm);
 \node[align=center] at (3.5,1.5) {\textbf{FINEP-Radice}};
-\node[align=center, font=\small] at (3.5,-1.8) {Predição\\Prescrição\\Otimização};
+\node[align=center, font=\small] at (3.5,-2.0) {Dashboard React\\Otimização\\Referências};
 
 % Interseção
 \begin{scope}
@@ -708,11 +727,11 @@ Esta seção apresenta análise detalhada de como os dois projetos se relacionam
 \end{scope}
 
 % Texto da interseção
-\node[align=center, font=\scriptsize\bfseries] at (0,0.7) {\textcolor{white}{DOMÍNIO:}};
-\node[align=center, font=\scriptsize] at (0,0.2) {\textcolor{white}{Buchas}};
-\node[align=center, font=\scriptsize] at (0,-0.2) {\textcolor{white}{Capacitivas}};
-\node[align=center, font=\scriptsize\bfseries] at (0,-0.9) {\textcolor{white}{DADOS:}};
-\node[align=center, font=\scriptsize] at (0,-1.3) {\textcolor{white}{Cap + Tg.Delta}};
+\node[align=center, font=\scriptsize\bfseries] at (0,1.0) {\textcolor{white}{Buchas}};
+\node[align=center, font=\scriptsize\bfseries] at (0,0.5) {\textcolor{white}{Capacitivas}};
+\node[align=center, font=\scriptsize] at (0,0.0) {\textcolor{white}{ML + PIML}};
+\node[align=center, font=\scriptsize] at (0,-0.5) {\textcolor{white}{Predição}};
+\node[align=center, font=\scriptsize] at (0,-1.0) {\textcolor{white}{MLflow}};
 \end{tikzpicture}
 \caption{Interseção entre P\&D ENGIE e Projeto FINEP-Radice}
 \label{fig:intersecao}
@@ -767,22 +786,22 @@ O projeto FINEP-Radice não é replicação do P\&D, mas \textbf{evolução subs
 \toprule
 \textbf{Componente} & \textbf{No P\&D ENGIE} & \textbf{Expansão no FINEP} \\
 \midrule
-\textbf{Modelos} & Physics-Informed ML (ENGIE-specific) & \textcolor{genesis-red}{\textbf{+ Transfer Learning}} \\
- & Ensemble Methods & \textcolor{genesis-red}{\textbf{+ Generalização multi-contexto}} \\
+\textbf{Modelos} & Machine Learning + PIML & \textcolor{genesis-red}{\textbf{+ Transfer Learning}} \\
+ & Redes neurais & \textcolor{genesis-red}{\textbf{+ Generalização multi-contexto}} \\
 \midrule
-\textbf{Prescrição} & Apenas predição de falhas & \textcolor{genesis-red}{\textbf{+ Recomendações de ações}} \\
+\textbf{Prescrição} & Apenas predição e alertas & \textcolor{genesis-red}{\textbf{+ Recomendações otimizadas}} \\
  & & \textcolor{genesis-red}{\textbf{+ Otimização multicritérios}} \\
- & & \textcolor{genesis-red}{\textbf{+ Análise de Pareto}} \\
+ & & \textcolor{genesis-red}{\textbf{+ Referências bibliográficas}} \\
 \midrule
-\textbf{Integrações} & PI System + Grafana CMA & \textcolor{genesis-red}{\textbf{+ Front-end React completo}} \\
- & & \textcolor{genesis-red}{\textbf{+ APIs RESTful genéricas}} \\
- & & \textcolor{genesis-red}{\textbf{+ Múltiplos sistemas corporativos}} \\
+\textbf{Dados} & BM + PI System & \textcolor{genesis-red}{\textbf{+ Dados Sigma/EAM}} \\
+ & & \textcolor{genesis-red}{\textbf{+ FMEA + Brochuras CIGRE}} \\
+ & & \textcolor{genesis-red}{\textbf{+ Artigos técnicos}} \\
 \midrule
-\textbf{Escalabilidade} & Específico para ENGIE & \textcolor{genesis-red}{\textbf{+ Arquitetura multi-tenant}} \\
- & & \textcolor{genesis-red}{\textbf{+ Adaptável a diferentes concessionárias}} \\
+\textbf{Visualização} & Grafana básico & \textcolor{genesis-red}{\textbf{+ Dashboard React}} \\
+ & & \textcolor{genesis-red}{\textbf{+ Visualizações avançadas}} \\
 \midrule
-\textbf{Deployment} & Piloto em subestações ENGIE & \textcolor{genesis-red}{\textbf{+ Deploy em nuvem}} \\
- & & \textcolor{genesis-red}{\textbf{+ Escalável para produção nacional}} \\
+\textbf{MLOps} & MLflow básico & \textcolor{genesis-red}{\textbf{+ CI/CD}} \\
+ & & \textcolor{genesis-red}{\textbf{+ Deployment avançado}} \\
 \bottomrule
 \end{tabularx}
 \caption{Evolução do P\&D ENGIE para o Projeto FINEP}
@@ -804,30 +823,12 @@ O projeto FINEP-Radice não é replicação do P\&D, mas \textbf{evolução subs
 
 O desenvolvimento do projeto FINEP também retroalimenta o P\&D ENGIE com:
 \begin{itemize}
-\item Técnicas de explainability que podem ser incorporadas ao P\&D
-\item Modelos Physics-Informed que aumentam confiabilidade
 \item Metodologia de Transfer Learning para generalização
+\item Abordagens de otimização multicritérios
+\item Integração com bases bibliográficas do setor (CIGRE, normas técnicas)
+\item Técnicas avançadas de visualização de dados
 \end{itemize}
 \end{infobox}
-
-\subsection{Diferencial Competitivo da Genesis}
-
-A combinação dos dois projetos cria diferencial único no mercado:
-
-\begin{warningbox}
-\textbf{Por que a Genesis é a escolha certa para o FINEP-Radice:}
-
-\begin{enumerate}
-\item \textbf{Único vendor com P\&D ativo em buchas capacitivas:} Experiência prática que concorrentes não possuem
-\item \textbf{Validação real em campo:} Algoritmos testados com dados de concessionária de energia
-\item \textbf{Redução de risco técnico:} Componentes fundamentais já validados
-\item \textbf{Time experiente:} Equipe que já enfrentou desafios específicos do domínio
-\item \textbf{Aceleração comprovável:} Reutilização reduz tempo de desenvolvimento
-\item \textbf{Evolução garantida:} Projeto FINEP não é "mais do mesmo", mas expansão significativa
-\end{enumerate}
-
-\textbf{Garantia de Qualidade:} O P\&D ENGIE serve como prova de conceito validada, reduzindo incertezas sobre viabilidade técnica do projeto FINEP.
-\end{warningbox}
 
 \section{Cronograma}
 
@@ -1019,11 +1020,11 @@ Nosso diferencial está na combinação de:
 
 \begin{itemize}
 \item \textbf{Expertise técnica profunda} em IA, machine learning e otimização
-\item \textbf{Conhecimento de domínio} no setor elétrico e manutenção de ativos, consolidado através do P\&D em andamento com ENGIE especificamente em buchas capacitivas
+\item \textbf{Conhecimento de domínio} no setor elétrico e manutenção de ativos, especificamente em buchas capacitivas
 \item \textbf{Abordagem científica} com Physics-Informed ML e explainability
 \item \textbf{Visão de produto} para criar soluções usáveis e de alto impacto
-\item \textbf{Experiência comprovada} em projetos similares, com algoritmos já validados em ambiente real de concessionária de energia
-\item \textbf{Redução de risco} ao aproveitar aprendizados e componentes já testados no domínio específico de buchas capacitivas
+\item \textbf{Experiência comprovada} em projetos similares, com algoritmos validados
+\item \textbf{Redução de risco} ao aproveitar aprendizados e componentes testados no domínio específico de buchas capacitivas
 \end{itemize}
 
 Estamos à disposição para reunião de apresentação desta proposta, esclarecimento de dúvidas técnicas ou comerciais, e refinamentos que se façam necessários.
